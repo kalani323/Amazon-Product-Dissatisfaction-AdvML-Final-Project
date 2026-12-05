@@ -1,5 +1,5 @@
 # Amazon product dissatisfaction project
-**blog: ** https://kalani323.github.io/Amazon-Product-Dissatisfaction-AdvML-Final-Project/?utm_source=chatgpt.com
+**blog:** https://kalani323.github.io/Amazon-Product-Dissatisfaction-AdvML-Final-Project/?utm_source=chatgpt.com. 
 Open **Amazon_Product_Dissatisfaction.ipynb** in Jupyter and run the cells from top to bottom. The notebook contains the full analysis, model code, explanations, figures, and results for Group 3.
 
 ## Run locally
