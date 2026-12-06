@@ -33,7 +33,7 @@ On macOS or Linux, use `python3.12` and `.venv/bin/python` in place of the corre
 
 ### Data
 
-The [`Appliances.jsonl`](https://mcauleylab.ucsd.edu/public_datasets/data/amazon_2023/raw/review_categories/Appliances.jsonl.gz) and [`meta_Appliances.jsonl`](https://mcauleylab.ucsd.edu/public_datasets/data/amazon_2023/raw/meta_categories/meta_Appliances.jsonl.gz) files are from the [2023 Amazon Reviews Dataset](https://amazon-reviews-2023.github.io/) (under "Appliances). These files can be downloaded from this repository or the parent page. Data was accessed December 5, 2026.
+The [`Appliances.jsonl`](https://mcauleylab.ucsd.edu/public_datasets/data/amazon_2023/raw/review_categories/Appliances.jsonl.gz) and [`meta_Appliances.jsonl`](https://mcauleylab.ucsd.edu/public_datasets/data/amazon_2023/raw/meta_categories/meta_Appliances.jsonl.gz) files are from the [2023 Amazon Reviews Dataset](https://amazon-reviews-2023.github.io/) (under "Appliances). These files can be downloaded from the links in this section or the parent page, but note that they must be unzipped and located in the same folder as `Amazon_Product_Dissatisfaction.ipynb` to run correctly. Data was accessed December 5, 2026.
 
 ## Analysis
 
