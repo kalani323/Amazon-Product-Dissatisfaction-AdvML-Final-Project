@@ -8,7 +8,7 @@
 <p>Rather than attempting to predict an individual customer&#x27;s rating, we focus on predicting future product-level dissatisfaction. Specifically, we ask:</p>
 <p><strong>Can a product&#x27;s first five customer reviews predict whether its next ten reviews will </strong> <strong>contain a meaningful concentration of negative feedback? </strong></p>
 <p>We also investigate whether the actual language customers use in their reviews provides information beyond numerical star ratings.</p>
-<h3>Our approach</h3>
+<h3>Related work</h3><p>The Amazon Reviews 2023 dataset and its accompanying research by Hou et al. provide a foundation for studying language and items in retrieval and recommendation. Our project uses this review corpus for a different objective: forecasting product-level dissatisfaction from a strictly early observation window, with chronological evaluation and a resource-constrained investigation scenario.</p><h3>Our approach</h3>
 <p>We constructed a dataset in which each observation represents one product. The first five reviews from distinct reviewers serve as the available information at the prediction point. We then use the following ten reviews to determine whether the product experiences future dissatisfaction.</p>
 <p>We compare three broad sources of predictive information:</p>
 <ul>
@@ -85,7 +85,7 @@
 </li>
 <li>Average and maximum gaps between reviews.
 </li></ul>
-<p>These features allowed the models to capture not only the overall rating level but also how customer feedback developed over the initial review period. For example, a product with an average rating of four stars and consistently positive feedback may represent a different risk profile from one that begins with five-star reviews but receives increasingly negative ratings.</p>
+<p>We also tested principal component analysis (PCA) retaining 95% of variance for structured inputs, alongside feature scaling. All learned transformations were fitted on training data only.</p><p>These features allowed the models to capture not only the overall rating level but also how customer feedback developed over the initial review period. For example, a product with an average rating of four stars and consistently positive feedback may represent a different risk profile from one that begins with five-star reviews but receives increasingly negative ratings.</p>
 <h3>Text preprocessing</h3>
 <p>We separately analyzed the titles and bodies of the first five reviews.</p>
 <p>The text was converted to lowercase, cleaned, and normalized. We expanded negative contractions such as &quot;doesn&#x27;t&quot; into &quot;does not&quot; and deliberately retained negation terms such as &quot;not,&quot; &quot;no,&quot; and &quot;never.&quot;</p>
@@ -140,8 +140,8 @@
 <p>Products were assigned to periods based on the timestamp of their fifth review. We also accounted for label availability: a training product was retained only if its fifteenth review occurred before the validation period began, and a validation product was retained only if its fifteenth review occurred before the test period began.</p>
 <p>This prevented the model from learning from outcomes that would not yet have been observable at the start of the next evaluation period.</p>
 <p>All preprocessing transformations were fitted using training data. Model configurations, early stopping, and operating thresholds were determined using validation data. The final test set was reserved for evaluating the selected approaches.</p>
-<figure><img src="images/figure-page-9.png" alt="Figure 3: Diagram showing the first-five-review prediction point, ten-review outcome window, and chronological training/validation/test process"><figcaption>Figure 3: Diagram showing the first-five-review prediction point, ten-review outcome window, and chronological training/validation/test process</figcaption></figure>
-<h2 id="section-5">5. Results and Key Findings</h2>
+<figure><img src="images/figure-page-9.png" alt="Figure 4: Prediction dates by chronological split after label-availability purging"><figcaption>Figure 4: Prediction dates by chronological split after label-availability purging</figcaption></figure>
+<p>The neural network experiments used hidden-layer configurations of 32 or 64 and 32 units, with early stopping based on external validation log-loss. The learning curves show why validation monitoring matters: the text and combined networks continue to improve on training loss even as validation loss rises.</p><figure><img src="images/neural-training.png" alt="Figure 5: Training and validation binary cross-entropy for four neural network configurations."><figcaption>Figure 5: Training and validation binary cross-entropy for four neural network configurations.</figcaption></figure><h2 id="section-5">5. Results and Key Findings</h2>
 <p>Our experiments produced several important findings about the relationship between early customer feedback and future product dissatisfaction.</p>
 <h3>Finding 1: Early ratings provide a strong predictive signal</h3>
 <p>One of the clearest findings was the importance of the first five customer ratings.</p>
@@ -183,7 +183,7 @@
 <p>These phrases provide insight into the types of experiences customers describe during a product&#x27;s early review period.</p>
 <p>For example, language related to products not fitting, not working, or warranty concerns may signal potential problems that are not fully captured by a single star rating.</p>
 <p>However, these are statistical associations learned by the text model. They should not be interpreted as proof that any individual phrase causes future dissatisfaction.</p>
-<figure><img src="images/figure-page-11.png" alt="Figure 4: Top Text-Model Phrases associated With Higher and Lower Future Risk"><figcaption>Figure 4: Top Text-Model Phrases associated With Higher and Lower Future Risk</figcaption></figure>
+<figure><img src="images/figure-page-11.png" alt="Figure 6: Top text-model phrases associated with higher and lower future risk"><figcaption>Figure 6: Top text-model phrases associated with higher and lower future risk</figcaption></figure>
 <h3>Finding 3: More complex models do not automatically perform better</h3>
 <p>We evaluated 12 model configurations and approaches, including structured, text-based, combined, neural network, and late-fusion models.</p>
 <p>The late-fusion model was selected as the overall operating model based on validation average precision. Its validation AP was 0.4563, compared with 0.4538 for structured boosting.</p>
@@ -192,7 +192,7 @@
 <p>The structured MLP also outperformed structured logistic regression by 0.0147 AP points, with a 95% confidence interval of [0.0074, 0.0227].</p>
 <p>These comparisons demonstrate that more sophisticated modeling approaches can offer improvements in some settings, but combining information or increasing model complexity does not guarantee better predictive performance.</p>
 <p>Importantly, we retained the model selected using validation performance rather than choosing a winner based on test results. This preserves the role of the test set as an independent evaluation.</p>
-<figure class="pending"><small>FIGURE PENDING · WORK IN PROGRESS</small><figcaption>[Figure 5: Test average precision comparison across the 12 evaluated models. Include the test- set prevalence of 25.3% as the no-skill AP reference.]</figcaption></figure>
+<figure><img src="images/model-ap.png" alt="Figure 7: Held-out average precision for the two leading models and the test prevalence reference."><figcaption>Figure 7: Held-out average precision for the two leading models and the test prevalence reference.</figcaption></figure><figure><img src="images/heldout-ranking.png" alt="Figure 8: Held-out precision–recall and ROC curves for selected models."><figcaption>Figure 8: Held-out precision–recall and ROC curves for selected models.</figcaption></figure>
 <h3>Finding 4: Predictions can help prioritize limited review resources</h3>
 <p>Beyond model performance, we wanted to understand how these predictions could be used in a business setting.</p>
 <p>A marketplace may not have the resources to investigate every product. Instead, it could rank products by predicted future dissatisfaction and send only the highest-risk products to a human review team.</p>
@@ -202,7 +202,7 @@
 <p>The corresponding recall at this budget was 23.7%, meaning that this group contained approximately 23.7% of all products that eventually met the high-risk definition in the test set.</p>
 <p>This illustrates the tradeoff between investigation capacity and the proportion of future high-risk products identified.</p>
 <p>The model is therefore better viewed as a prioritization tool than as a system that identifies every problematic product.</p>
-<figure class="pending"><small>FIGURE PENDING · WORK IN PROGRESS</small><figcaption>[Figure 6: Precision and recall at different review budgets, highlighting the 10% operating point.]</figcaption></figure>
+<figure><img src="images/budget-10.png" alt="Figure 9: Test precision and recall at the selected 10% review budget."><figcaption>Figure 9: Test precision and recall at the selected 10% review budget.</figcaption></figure><p>Threshold-based decisions offer another way to manage investigation capacity. We froze the F1 and illustrative 5:1 cost thresholds before testing. The validation tradeoffs below show how precision, recall, F1 and alert share change with the decision threshold; the cost sensitivity chart evaluates the frozen thresholds under alternative cost assumptions. A decision threshold is not the same as a fixed review budget.</p><figure><img src="images/threshold-tradeoffs.png" alt="Figure 10: Validation operating tradeoffs for late fusion across decision thresholds."><figcaption>Figure 10: Validation operating tradeoffs for late fusion across decision thresholds.</figcaption></figure><figure><img src="images/cost-sensitivity.png" alt="Figure 11: Frozen 5:1 validation thresholds under alternative cost assumptions."><figcaption>Figure 11: Frozen 5:1 validation thresholds under alternative cost assumptions.</figcaption></figure>
 <h3>Finding 5: Early reviews reveal recurring product-experience themes</h3>
 <p>We also used Non-negative Matrix Factorization (NMF) to identify recurring themes in early review text.</p>
 <p>The analysis identified six broad groups of language:</p>
@@ -233,7 +233,7 @@
 <p>Third, different data sources contribute different types of information. Numerical ratings provide a strong initial signal, while review text helps capture details about customer experiences.</p>
 <p>Finally, model evaluation should consider business constraints. A model with a strong overall ranking metric may still require careful threshold selection before it can be used in a real investigation process.</p>
 <h3>Limitations and future work</h3>
-<p>Our analysis has several limitations.</p>
+<p>Our analysis has several limitations. Label-availability purging may also introduce selection bias. We lack review edit histories, and the analysis does not establish the return on investment of a real intervention.</p>
 <p>The dataset includes only products with at least 15 distinct reviewers. This means our findings apply to products that accumulate sufficient review activity, rather than every product listed on Amazon. Products with fewer reviews, recently introduced products, or discontinued products may behave differently.</p>
 <p>Additionally, our prediction horizon is based on ten subsequent reviews rather than a fixed period of time. A product may accumulate ten reviews in a few days or over several months. The model therefore predicts future dissatisfaction within a review sequence, not a guaranteed failure or dissatisfaction event within a specific calendar period.</p>
 <p>Our target also uses negative star ratings as a proxy for dissatisfaction. A one- or two-star review does not necessarily indicate a verified product defect, return, safety issue, or financial loss.</p>
@@ -258,7 +258,7 @@
  usefulness of the predictions.
 </li></ul>
 <p>Ultimately, our project demonstrates that a relatively small amount of early customer feedback can provide a useful starting point for identifying products that may develop dissatisfaction. With further validation and operational testing, this type of approach could support more proactive product monitoring and customer-experience management.</p>
-<h2 id="section-7">References</h2>
+<h3>Reproducing the analysis</h3><p>The project notebook contains the complete analysis and model code. Use the full Appliances review file and optional metadata file described in the repository README. Keep <code>max_products=None</code> for the full eligible cohort, and run the notebook from top to bottom. The repository documentation describes the settings, cached review histories, and generated results, including model comparisons and split membership.</p><p><a href="https://github.com/kalani323/Amazon-Product-Dissatisfaction-AdvML-Final-Project/blob/main/Amazon_Product_Dissatisfaction.ipynb">Open the analysis notebook</a>.</p><h2 id="section-7">References</h2>
 <ol>
 <li>McAuley Lab. (2023). <em>Amazon Reviews 2023: Dataset, fields, and download </em>
  <em>documentation.</em> <a href="https://amazon-reviews-2023.github.io/">https://amazon-reviews-2023.github.io/</a>
