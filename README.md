@@ -31,6 +31,10 @@ py -3.12 -m venv .venv
 
 On macOS or Linux, use `python3.12` and `.venv/bin/python` in place of the corresponding Windows commands. No API credentials, paid services, language models, pretrained downloads, or GPU are required. Once dependencies are installed and the data is present, the analysis works offline.
 
+### Data
+
+The [`Appliances.jsonl`](https://mcauleylab.ucsd.edu/public_datasets/data/amazon_2023/raw/review_categories/Appliances.jsonl.gz) and [`meta_Appliances.jsonl`](https://mcauleylab.ucsd.edu/public_datasets/data/amazon_2023/raw/meta_categories/meta_Appliances.jsonl.gz) files are from the [2023 Amazon Reviews Dataset](https://amazon-reviews-2023.github.io/) (under "Appliances). These files can be downloaded from this repository or the parent page. Data was accessed December 5, 2026.
+
 ## Analysis
 
 The first five distinct-reviewer reviews of a parent product predict whether at least three of its next ten reviews have one or two stars. Complete histories are constructed before any optional product sampling. The default uses all eligible products from the full review file.
